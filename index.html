@@ -274,3 +274,117 @@
     }
     if (swt) {
       g('qLogoSwat').src = swt; g('qLogoSwat').style.display = 'block'; g('qTxtSwat').style.display = 'none';
+      g('cLogoSwat').src = swt; g('cLogoSwat').style.display = 'block'; g('cTxtSwat').style.display = 'none';
+    }
+  }
+
+  function saveLogo(type, inp) {
+    if (!inp.files || !inp.files.length) return;
+    const r = new FileReader();
+    r.onload = e => { localStorage.setItem('sw_logo_' + type, e.target.result); applyLogos(); };
+    r.readAsDataURL(inp.files.item(0));
+  }
+
+  function unitFmt(v) {
+    const d = (v || '').replace(/\D/g, '');
+    if (!d) return { c: LB + 'M-100' + RB, n: LB + 'M-101' + RB };
+    const nxt = String(parseInt(d, 10) + 1).padStart(d.length, '0');
+    return { c: LB + 'M-' + d + RB, n: LB + 'M-' + nxt + RB };
+  }
+
+  function upd() {
+    const nm = g('uName').value || 'B D R', id = g('uId').value || '319934', u = unitFmt(g('uNum').value);
+    g('uCur').value = u.c; g('uNxt').value = u.n;
+    g('oNam1').innerText = nm; g('oNam2').innerText = nm;
+    g('oId1').innerText = id; g('oId2').innerText = id;
+    g('oSer1').innerText = u.c; g('oSer2').innerText = u.c;
+    g('oAge').innerText = g('uAge').value || '18';
+    g('oGen').innerText = g('uGen').value || 'ذكر';
+    g('oScr').innerText = g('uScr').value || '0/5';
+    const now = new Date();
+    const dt = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Riyadh' });
+    const tm = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit' });
+    g('dTop').innerText = 'ISSUED ' + dt;
+    g('dBot').innerText = 'Issue Date: ' + dt + ' • ' + tm + ' Riyadh ' + LB + 'GMT+3' + RB;
+  }
+
+  function setBlob(n, blob) {
+    if (!blob) return;
+    const r = new FileReader();
+    r.onload = e => {
+      g('im' + n).src = e.target.result; g('im' + n).style.display = 'block';
+      g('ph' + n).style.display = 'none';
+      g('txt' + n).innerText = '✅ تم إرفاق الصورة ' + n + ' بنجاح';
+    };
+    r.readAsDataURL(blob);
+  }
+
+  async function pasteImg(n) {
+    try {
+      const items = await navigator.clipboard.read();
+      for (const it of items) {
+        const tp = it.types.find(t => t.startsWith('image/'));
+        if (tp) { setBlob(n, await it.getType(tp)); return; }
+      }
+      alert('الحافظة لا تحتوي على صورة! صوّر الشاشة بـ Win + Shift + S أولاً.');
+    } catch (e) { alert('اضغط موافق لصلاحية الحافظة أو استخدم زر اختيار ملف.'); }
+  }
+
+  function fileImg(n, inp) { if (inp.files && inp.files.length > 0) setBlob(n, inp.files.item(0)); }
+
+  new Array('uName','uId','uNum','uAge','uGen','uScr').forEach(id => g(id).addEventListener('input', upd));
+  if (localStorage.getItem('sw_dAdm')) g('dAdm').value = localStorage.getItem('sw_dAdm');
+  g('dAdm').addEventListener('input', () => localStorage.setItem('sw_dAdm', g('dAdm').value.trim()));
+
+  async function makeReadyImg() {
+    const st = g('stMsg');
+    st.style.color = '#eab308'; st.innerText = 'جاري تجهيز الصورة...'; upd();
+    try {
+      const cv = await html2canvas(g('cert'), { scale: 2, backgroundColor: '#0d1119', useCORS: true });
+      g('finalImg').src = cv.toDataURL('image/png');
+      g('readyBox').style.display = 'block';
+      st.style.color = '#22c55e';
+      st.innerText = '✅ الصورة جاهزة بالأسفل! اضغط عليها كليك يمين ثم (نسخ الصورة)';
+    } catch (e) {
+      st.style.color = '#ef4444'; st.innerText = '❌ خطأ: ' + e.message;
+    }
+  }
+
+  async function copyCertTxt() {
+    const st = g('stMsg');
+    const nm = g('uName').value || 'B D R', id = g('uId').value || '319934', u = unitFmt(g('uNum').value);
+    const r1 = g('dRec').value.replace(/\D/g, ''), r3 = g('dAdm').value.replace(/\D/g, '');
+    const msg = "```\n- { ⚔️ الكلية العسكرية السوات   |   SWAT Military College ⚔️ } -\n```\n\n" +
+      "**تم توظيف العسكري:** " + (r1 ? '<@' + r1 + '>' : nm) + "\n" +
+      "**FY ⚔️ " + u.c + " " + nm + " " + id + "**\n" +
+      "**الجنس:** " + (g('uGen').value || 'ذكر') + "\n\n" +
+      "**الرتبة:** @تحت التدريب\n" +
+      "**الهوية:** " + id + "\n" +
+      "**درجة الاختبار:** (" + (g('uScr').value || '0/5') + ")\n\n" +
+      "**اليونت الحالي:** " + u.c + "\n\n" +
+      "**مسؤول القبول:** " + (r3 ? '<@' + r3 + '>' : 'مسؤول القبول') + "\n\n" +
+      "# **اليونت القادم:** " + u.n;
+    await navigator.clipboard.writeText(msg);
+    st.style.color = '#3b82f6';
+    st.innerText = '✅ تم نسخ النص الكامل! الصقه في الديسكورد بـ Ctrl + V';
+  }
+
+  async function copyRoleReq() {
+    const st = g('stMsg');
+    const nm = g('uName').value || 'B D R', id = g('uId').value || '319934', u = unitFmt(g('uNum').value);
+    const r1 = g('dRec').value.replace(/\D/g, '');
+    const roleMsg = "```\n- { ⚔️ نموذج طلب رول — قوات السوات SWAT ⚔️ } -\n```\n\n" +
+      "**العسكري:** " + (r1 ? '<@' + r1 + '>' : nm) + "\n" +
+      "**اليونت:** " + u.c + "\n" +
+      "**الهوية:** " + id;
+    await navigator.clipboard.writeText(roleMsg);
+    st.style.color = '#10b981';
+    st.innerText = '✅ تم نسخ نموذج طلب الرول! الصقه في الديسكورد بـ Ctrl + V';
+  }
+
+  applyLogos();
+  renderQuiz();
+  upd();
+</script>
+</body>
+</html>
