@@ -149,13 +149,7 @@
       <input type="file" id="f2" accept="image/*" style="display:none;" onchange="fileImg(2, this)">
     </div>
 
-    <div class="step-head"><span>شعارات الوثيقة (تُحفظ تلقائياً)</span></div>
-    <div class="g2">
-      <button type="button" class="btn-file" onclick="document.getElementById('fLogoCol').click()">🎖️ شعار الكلية العسكرية</button>
-      <button type="button" class="btn-file" onclick="document.getElementById('fLogoSwat').click()">🛡️ شعار السوات SWAT</button>
-      <input type="file" id="fLogoCol" accept="image/*" style="display:none;" onchange="saveLogo('col', this)">
-      <input type="file" id="fLogoSwat" accept="image/*" style="display:none;" onchange="saveLogo('swat', this)">
-    </div>
+   
 
     <div class="step-head"><span>4. النسخ واللصق في الديسكورد</span></div>
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px; margin-top:10px;">
@@ -268,17 +262,11 @@
   function endQuiz() { g('quizPage').style.display = 'none'; g('mainApp').style.display = 'grid'; upd(); }
   function backToQuiz() { g('mainApp').style.display = 'none'; g('quizPage').style.display = 'block'; }
 
-  function applyLogos() {
-    const col = localStorage.getItem('sw_logo_col');
-    const swt = localStorage.getItem('sw_logo_swat');
-    if (col) {
-      g('qLogoCol').src = col; g('qLogoCol').style.display = 'block'; g('qTxtCol').style.display = 'none';
-      g('cLogoCol').src = col; g('cLogoCol').style.display = 'block'; g('cTxtCol').style.display = 'none';
-    }
-    if (swt) {
-      g('qLogoSwat').src = swt; g('qLogoSwat').style.display = 'block'; g('qTxtSwat').style.display = 'none';
-      g('cLogoSwat').src = swt; g('cLogoSwat').style.display = 'block'; g('cTxtSwat').style.display = 'none';
-    }
+   function applyLogos() {
+    g('qLogoCol').src = 'col.png'; g('qLogoCol').style.display = 'block'; g('qTxtCol').style.display = 'none';
+    g('cLogoCol').src = 'col.png'; g('cLogoCol').style.display = 'block'; g('cTxtCol').style.display = 'none';
+    g('qLogoSwat').src = 'swat.png'; g('qLogoSwat').style.display = 'block'; g('qTxtSwat').style.display = 'none';
+    g('cLogoSwat').src = 'swat.png'; g('cLogoSwat').style.display = 'block'; g('cTxtSwat').style.display = 'none';
   }
 
   function saveLogo(type, inp) {
@@ -370,7 +358,7 @@
       "**تم توظيف العسكري:** " + (r1 ? '<@' + r1 + '>' : nm) + "\n" +
       "**FY ⚔️ " + u.c + " " + nm + " " + id + "**\n" +
       "**الجنس:** " + (g('uGen').value || 'ذكر') + "\n\n" +
-      "**الرتبة:** @تحت التدريب\n" +
+      
       "**الهوية:** " + id + "\n" +
       "**درجة الاختبار:** (" + (g('uScr').value || '0/5') + ")\n\n" +
       "**اليونت الحالي:** " + u.c + "\n\n" +
