@@ -262,12 +262,13 @@
   function endQuiz() { g('quizPage').style.display = 'none'; g('mainApp').style.display = 'grid'; upd(); }
   function backToQuiz() { g('mainApp').style.display = 'none'; g('quizPage').style.display = 'block'; }
 
-   function applyLogos() {
-    g('qLogoCol').src = 'col.png'; g('qLogoCol').style.display = 'block'; g('qTxtCol').style.display = 'none';
-    g('cLogoCol').src = 'col.png'; g('cLogoCol').style.display = 'block'; g('cTxtCol').style.display = 'none';
-    g('qLogoSwat').src = 'swat.png'; g('qLogoSwat').style.display = 'block'; g('qTxtSwat').style.display = 'none';
-    g('cLogoSwat').src = 'swat.png'; g('cLogoSwat').style.display = 'block'; g('cTxtSwat').style.display = 'none';
+    function applyLogos() {
+    g('qLogoCol').src = 'col.jpg'; g('qLogoCol').style.display = 'block'; g('qTxtCol').style.display = 'none';
+    g('cLogoCol').src = 'col.jpg'; g('cLogoCol').style.display = 'block'; g('cTxtCol').style.display = 'none';
+    g('qLogoSwat').src = 'swat.jpg'; g('qLogoSwat').style.display = 'block'; g('qTxtSwat').style.display = 'none';
+    g('cLogoSwat').src = 'swat.jpg'; g('cLogoSwat').style.display = 'block'; g('cTxtSwat').style.display = 'none';
   }
+
 
   function saveLogo(type, inp) {
     if (!inp.files || !inp.files.length) return;
