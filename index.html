@@ -369,18 +369,23 @@
     st.innerText = '✅ تم نسخ النص الكامل! الصقه في الديسكورد بـ Ctrl + V';
   }
 
-  async function copyRoleReq() {
+   async function copyRoleReq() {
     const st = g('stMsg');
     const nm = g('uName').value || 'B D R', id = g('uId').value || '319934', u = unitFmt(g('uNum').value);
     const r1 = g('dRec').value.replace(/\D/g, '');
-    const roleMsg = "```\n- { ⚔️ نموذج طلب رول — قوات السوات SWAT ⚔️ } -\n```\n\n" +
-      "**العسكري:** " + (r1 ? '<@' + r1 + '>' : nm) + "\n" +
-      "**اليونت:** " + u.c + "\n" +
-      "**الهوية:** " + id;
+    const roleMsg = "نموذج طلب رول لـ قطاع SWAT " + (r1 ? '<@' + r1 + '>' : '1577632371836985365') + "\n" +
+      "FY ⚔️  " + u.c + " " + nm + " " + id + "\n\n" +
+      "<@&1271540684230365336>\n" +
+      " <@&1455636411230191850>\n" +
+      "<@&1271540740429840404> \n" +
+      "<@&1271540741629415475> \n" +
+      "@!\u2003\u2003\u2003\u2003𝐌𝐈𝐍𝐈𝐒𝐓𝐑𝐘\u2003\u2003\u2003\u2003↵";
     await navigator.clipboard.writeText(roleMsg);
     st.style.color = '#10b981';
     st.innerText = '✅ تم نسخ نموذج طلب الرول! الصقه في الديسكورد بـ Ctrl + V';
   }
+
+  
 
   applyLogos();
   renderQuiz();
