@@ -341,17 +341,26 @@
 
   async function makeReadyImg() {
     const st = g('stMsg');
-    st.style.color = '#eab308'; st.innerText = 'جاري تجهيز الصورة...'; upd();
+    st.style.color = '#eab308'; st.innerText = 'جاري تجهيز ونسخ الصورة...'; upd();
     try {
       const cv = await html2canvas(g('cert'), { scale: 2, backgroundColor: '#0d1119', useCORS: true });
-      g('finalImg').src = cv.toDataURL('image/png');
-      g('readyBox').style.display = 'block';
-      st.style.color = '#22c55e';
-      st.innerText = '✅ الصورة جاهزة بالأسفل! اضغط عليها كليك يمين ثم (نسخ الصورة)';
+      cv.toBlob(async blob => {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          st.style.color = '#22c55e';
+          st.innerText = '✅ تم نسخ الصورة للحافظة أوتوماتيك! الصقها في الديسكورد بـ Ctrl + V';
+        } catch (err) {
+          g('finalImg').src = cv.toDataURL('image/png');
+          g('readyBox').style.display = 'block';
+          st.style.color = '#eab308';
+          st.innerText = '⚠️ المتصفح منع النسخ التلقائي؛ اضغط كليك يمين على الصورة بالأسفل واختر نسخ الصورة';
+        }
+      }, 'image/png');
     } catch (e) {
       st.style.color = '#ef4444'; st.innerText = '❌ خطأ: ' + e.message;
     }
   }
+
 
   async function copyCertTxt() {
     const st = g('stMsg');
