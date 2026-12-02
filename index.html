@@ -158,11 +158,13 @@
     </div>
 
     <div class="step-head"><span>4. النسخ واللصق في الديسكورد</span></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;">
-      <button type="button" class="btn-copy-img" style="font-size:12px;padding:11px 6px;" onclick="makeReadyImg()">🖼️ نسخ الصورة</button>
-      <button type="button" class="btn-copy-txt" style="font-size:12px;padding:11px 6px;" onclick="copyCertTxt()">📝 نسخ التوظيف</button>
-      <button type="button" class="btn-copy-txt" style="font-size:12px;padding:11px 6px;background:#059669;" onclick="copyRoleReq()">🎖️ طلب رول أوتو</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px; margin-top:10px;">
+      <button type="button" class="btn-copy-img" style="font-size:11px;padding:11px 4px;" onclick="makeReadyImg()">🖼️ الصورة</button>
+      <button type="button" class="btn-copy-txt" style="font-size:11px;padding:11px 4px;" onclick="copyCertTxt()">📝 التوظيف</button>
+      <button type="button" class="btn-copy-txt" style="font-size:11px;padding:11px 4px;background:#059669;" onclick="copyRoleReq()">🎖️ طلب رول</button>
+      <button type="button" class="btn-copy-txt" style="font-size:11px;padding:11px 4px;background:#7c3aed;" onclick="copyNameReq()">✏️ تعديل اسم</button>
     </div>
+
     <div id="stMsg" style="text-align:center;font-size:13px;font-weight:700;margin-top:8px;"></div>
 
     <div id="readyBox" style="display:none;margin-top:12px;background:#080b11;border:2px solid #22c55e;border-radius:8px;padding:10px;text-align:center;">
@@ -386,6 +388,15 @@
     st.innerText = '✅ تم نسخ طلب الرول بالرتب الجديدة أوتو! الصقه في الديسكورد بـ Ctrl + V';
   }
 
+  async function copyNameReq() {
+    const st = g('stMsg');
+    const nm = g('uName').value || 'B D R', id = g('uId').value || '319934', u = unitFmt(g('uNum').value);
+    const r1 = g('dRec').value.replace(/\D/g, '');
+    const nameMsg = (r1 ? '<@' + r1 + '>\n' : '') + "FY ⚔️ " + u.c + " " + nm + " " + id;
+    await navigator.clipboard.writeText(nameMsg);
+    st.style.color = '#a855f7';
+    st.innerText = '✅ تم نسخ طلب تعديل الاسم! الصقه في الديسكورد بـ Ctrl + V';
+  }
 
   
 
