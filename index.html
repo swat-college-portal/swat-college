@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الكلية العسكرية — قوات السوات SWAT</title>
 <link href="https://googleapis.com" rel="stylesheet">
-<script src="https://unpkg.com/html2canvas"></script>
+<script src="https://unpkg.com"></script>
 <style>
   * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
   body { background: #090c12; color: #f8fafc; margin: 0; padding: 20px; }
@@ -88,7 +88,6 @@
 </style>
 </head>
 <body>
-
 <div id="quizPage">
   <div class="q-header">
     <div class="dual-logos">
@@ -104,7 +103,6 @@
   <div id="quizArea"></div>
   <button type="button" class="btn-finish" onclick="endQuiz()">الانتهاء من الاختبار ⬅️</button>
 </div>
-
 <div id="mainApp">
   <div class="panel">
     <div class="step-head">
@@ -264,3 +262,15 @@
     upd();
   }
 
+  function endQuiz() { g('quizPage').style.display = 'none'; g('mainApp').style.display = 'grid'; upd(); }
+  function backToQuiz() { g('mainApp').style.display = 'none'; g('quizPage').style.display = 'block'; }
+
+  function applyLogos() {
+    const col = localStorage.getItem('sw_logo_col');
+    const swt = localStorage.getItem('sw_logo_swat');
+    if (col) {
+      g('qLogoCol').src = col; g('qLogoCol').style.display = 'block'; g('qTxtCol').style.display = 'none';
+      g('cLogoCol').src = col; g('cLogoCol').style.display = 'block'; g('cTxtCol').style.display = 'none';
+    }
+    if (swt) {
+      g('qLogoSwat').src = swt; g('qLogoSwat').style.display = 'block'; g('qTxtSwat').style.display = 'none';
