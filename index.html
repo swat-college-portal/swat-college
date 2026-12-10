@@ -351,24 +351,42 @@
   }
 
 
-  async function copyCertTxt() {
+   async function copyCertTxt() {
     const st = g('stMsg');
-    const nm = g('uName').value || 'B D R', id = g('uId').value || '319934', u = unitFmt(g('uNum').value);
-    const r1 = g('dRec').value.replace(/\D/g, ''), r3 = g('dAdm').value.replace(/\D/g, '');
-    const msg = "```\n- { ⚔️ الكلية العسكرية السوات   |   SWAT Military College ⚔️ } -\n```\n\n" +
-      "**تم توظيف العسكري:** " + (r1 ? '<@' + r1 + '>' : nm) + "\n" +
-      "**FY ⚔️ " + u.c + " " + nm + " " + id + "**\n" +
-      "**الجنس:** " + (g('uGen').value || 'ذكر') + "\n\n" +
-      
-      "**الهوية:** " + id + "\n" +
-      "**درجة الاختبار:** (" + (g('uScr').value || '0/5') + ")\n\n" +
-      "**اليونت الحالي:** " + u.c + "\n\n" +
-      "**مسؤول القبول:** " + (r3 ? '<@' + r3 + '>' : 'مسؤول القبول') + "\n\n" +
-      "# **اليونت القادم:** " + u.n;
+    const nm = g('uName').value || 'B D R';
+    const id = g('uId').value || '319934';
+    const age = g('uAge') ? (g('uAge').value || '20') : '20';
+    const rawU = (g('uNum').value || '120').replace(/\D/g, '') || '120';
+    const nextU = parseInt(rawU, 10) + 1;
+    const r1 = g('dRec').value.replace(/\D/g, '');
+    const r3 = g('dAdm').value.replace(/\D/g, '');
+
+    const msg = "```diff\n" +
+      "-                           - ⚔️⭐  قـطـاع الــســوات - وزارة الداخلية ⭐ ⚔️  -                         -\n" +
+      "```\n" +
+      "***\n" +
+      "```diff\n\n" +
+      " -      ⚔️ ⭐  تم تــوظــيــف المذكور ادناه ⭐ ⚔️          - \n" +
+      "``` ***\n\n" +
+      "** أســم المستجد :  " + (r1 ? '<@' + r1 + '>' : nm) + " ** \n \n" +
+      "** العمر :  " + age + " **\n\n" +
+      "** الرتبه : <@&1271540740429840404>  - <@&1271540741629415475>   **\n\n" +
+      "** الايدي :  " + id + " **\n\n" +
+      "**اليونت الحالي : M-" + rawU + "   **\n\n" +
+      "** اليونت القادم : M-" + nextU + " **\n\n" +
+      "**مسؤول التوظيف  :  " + (r3 ? '<@' + r3 + '>' : 'مسؤول التوظيف') + "     **\n\n\n\n" +
+      "```\n" +
+      "[ ⚔️⭐ أُقر أنا مسؤول القبول والتدريب ⭐⚔️  ]\n\n" +
+      "بأنني أكملت جميع إجراءات التوظيف \n" +
+      "وفي حال عدم الإكمال أتحمل كامل المسؤولية \n\n" +
+      "```\n\n" +
+      "||<@&1455665674922754263> ||";
+
     await navigator.clipboard.writeText(msg);
     st.style.color = '#3b82f6';
-    st.innerText = '✅ تم نسخ النص الكامل! الصقه في الديسكورد بـ Ctrl + V';
+    st.innerText = '✅ تم نسخ نموذج التوظيف الجديد! الصقه في الديسكورد بـ Ctrl + V';
   }
+
 
       async function copyRoleReq() {
     const st = g('stMsg');
